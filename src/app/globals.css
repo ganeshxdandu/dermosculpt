@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "BeautiqueDisplay";
+  src: url("/fonts/BeautiqueDisplay-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BeautiqueDisplay";
+  src: url("/fonts/BeautiqueDisplay-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BeautiqueDisplay";
+  src: url("/fonts/BeautiqueDisplay-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BeautiqueDisplay";
+  src: url("/fonts/BeautiqueDisplay-MediumItalic.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BeautiqueDisplay";
+  src: url("/fonts/BeautiqueDisplay-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BeautiqueDisplay";
+  src: url("/fonts/BeautiqueDisplay-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-beautique: "BeautiqueDisplay", var(--font-beautique-local, serif);
+  --font-outfit: var(--font-outfit-google, "Outfit", sans-serif);
+}
+
+body {
+  font-family: var(--font-outfit), "Outfit", sans-serif;
+  background-color: #0c1020;
+  color: #ffffff;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.font-heading,
+.font-beautique {
+  font-family: "BeautiqueDisplay", var(--font-beautique), Georgia, serif !important;
+}
+
+.font-outfit,
+.font-body {
+  font-family: var(--font-outfit), "Outfit", sans-serif !important;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+@keyframes scroll-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.animate-scroll-bounce {
+  animation: scroll-bounce 1.6s ease-in-out infinite;
+}
+
+/* Marquee infinite flows */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 38s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 38s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* ==================== DERMOSCULPT ELFSIGHT INSTAGRAM CUSTOM OVERRIDES ==================== */
+[class*="elfsight-app-1b4e3f13"],
+[class*="eapps-instagram-feed"] {
+  font-family: var(--font-outfit), "Outfit", sans-serif !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Card Borders & Radius */
+[class*="eapps-instagram-feed-posts-item"] {
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(253, 215, 0, 0.25) !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 20px rgba(33, 45, 95, 0.06) !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease !important;
+}
+
+[class*="eapps-instagram-feed-posts-item"]:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 30px rgba(33, 45, 95, 0.15) !important;
+}
+
+/* Hover overlay */
+[class*="eapps-instagram-feed-posts-item-overlay"],
+[class*="eapps-instagram-feed-posts-item-hover"] {
+  background: linear-gradient(to top, rgba(12, 16, 32, 0.88) 0%, rgba(12, 16, 32, 0.45) 60%, rgba(12, 16, 32, 0) 100%) !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+[class*="eapps-instagram-feed-posts-item-overlay"] *,
+[class*="eapps-instagram-feed-posts-item-hover"] * {
+  color: #ffffff !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Follow Button */
+[class*="eapps-instagram-feed-header-button"] {
+  height: 44px !important;
+  padding: 0 20px !important;
+  border-radius: 9999px !important;
+  background-color: #212d5f !important;
+  border: 1px solid rgba(253, 215, 0, 0.5) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 20px rgba(33, 45, 95, 0.25) !important;
+  transition: all 0.3s ease !important;
+}
+
+[class*="eapps-instagram-feed-header-button"]:hover {
+  background-color: #172044 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Modal Popup */
+[class*="eapps-instagram-feed-popup"] {
+  border-radius: 28px !important;
+  overflow: hidden !important;
+}
